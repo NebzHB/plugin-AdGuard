@@ -65,6 +65,9 @@
 				"forceReturnLineAfter": 1
 			},
 			"isVisible": 1,
+			"configuration": {
+				"actionConfirm": 1
+			},
 			"logicalId": "client_filtering_disable",
 			"value": "client_filtering_enabled"
 		}, {
@@ -133,6 +136,9 @@
 				"forceReturnLineAfter": 1
 			},
 			"isVisible": 1,
+			"configuration": {
+				"actionConfirm": 1
+			},
 			"logicalId": "client_parental_disable",
 			"value": "client_parental_enabled"
 		}, {
@@ -170,7 +176,7 @@
 			"logicalId": "client_safesearch_disable",
 			"value": "client_safesearch_enabled"
 		}, {
-			"name": "{{Statut Utiliser les services bloqués globlaux}}",
+			"name": "{{Statut Utiliser les services bloqués globaux}}",
 			"type": "info",
 			"subtype": "binary",
 			"display": {
@@ -181,7 +187,7 @@
 			"isHistorized": 0,
 			"logicalId": "client_use_global_blocked_services"
 		}, {
-			"name": "{{Activer Utiliser les services bloqués globlaux}}",
+			"name": "{{Activer Utiliser les services bloqués globaux}}",
 			"type": "action",
 			"subtype": "other",
 			"display": {
@@ -192,7 +198,7 @@
 			"logicalId": "client_use_global_blocked_services_enable",
 			"value": "client_use_global_blocked_services"
 		}, {
-			"name": "{{Désactiver Utiliser les services bloqués globlaux}}",
+			"name": "{{Désactiver Utiliser les services bloqués globaux}}",
 			"type": "action",
 			"subtype": "other",
 			"display": {
@@ -246,6 +252,9 @@
 				"icon": "<i class=\"fas fa-users-slash\"></i>"
 			},
 			"isVisible": 1,
+			"configuration": {
+				"actionConfirm": 1
+			},
 			"logicalId": "client_services_block"
 		}, {
 			"name": "{{Débloquer tous les services}}",
@@ -256,7 +265,35 @@
 				"forceReturnLineAfter": 1
 			},
 			"isVisible": 1,
+			"configuration": {
+				"actionConfirm": 1
+			},
 			"logicalId": "client_services_unblock"
+		}, {
+			"name": "{{Bloquer un groupe de services}}",
+			"type": "action",
+			"subtype": "select",
+			"display": {
+				"icon": "<i class=\"fas fa-layer-group\"></i>"
+			},
+			"configuration": {
+				"listValue":null
+			},
+			"isVisible": 1,
+			"logicalId": "client_group_block"
+		}, {
+			"name": "{{Débloquer un groupe de services}}",
+			"type": "action",
+			"subtype": "select",
+			"display": {
+				"icon": "<i class=\"fas fa-layer-group\"></i>",
+				"forceReturnLineAfter": 1
+			},
+			"configuration": {
+				"listValue":null
+			},
+			"isVisible": 1,
+			"logicalId": "client_group_unblock"
 		}, {
 			"name": "{{Statut Internet Bloqué via DNS}}",
 			"type": "info",
@@ -277,6 +314,9 @@
 				"icon": "<i class=\"fas fa-phone-slash\"></i>"
 			},
 			"isVisible": 1,
+			"configuration": {
+				"actionConfirm": 1
+			},
 			"logicalId": "client_internet_block",
 			"value": "client_blocked_internet"
 		}, {
@@ -307,7 +347,7 @@
 			"subtype": "message",
 			"display": {
 				"title_disable":1,
-				"message_placeholder":"Ajouter un identifiant",
+				"message_placeholder":"{{Ajouter un identifiant}}",
 				"icon": "<i class=\"fas fa-eye\"></i>"
 			},
 			"isVisible": 1,
@@ -318,12 +358,33 @@
 			"subtype": "message",
 			"display": {
 				"title_disable":1,
-				"message_placeholder":"Retirer un identifiant",
+				"message_placeholder":"{{Retirer un identifiant}}",
 				"icon": "<i class=\"fas fa-eye-slash\"></i>",
 				"forceReturnLineAfter": 1
 			},
 			"isVisible": 1,
 			"logicalId": "client_ids_del"
+		}, {
+			"name": "{{Tester un domaine pour ce client}}",
+			"type": "action",
+			"subtype": "message",
+			"display": {
+				"title_disable":1,
+				"message_placeholder":"{{Domaine à tester pour ce client}}",
+				"icon": "<i class=\"fas fa-search\"></i>"
+			},
+			"isVisible": 1,
+			"logicalId": "client_check_host"
+		}, {
+			"name": "{{Résultat du test de domaine pour ce client}}",
+			"type": "info",
+			"subtype": "string",
+			"display": {
+				"forceReturnLineAfter": 1
+			},
+			"isVisible": 1,
+			"isHistorized": 0,
+			"logicalId": "client_check_host_result"
 		}
 	]
 }

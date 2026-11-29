@@ -1,0 +1,603 @@
+<div class="eqLogic eqLogic-widget ag-widget #eqLogic_class# #class#" data-eqType="#eqType#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" data-ag_confirm="#ag_confirm#" style="#style#">
+	<style>
+		.ag-widget { min-width: 0; width: 100% !important; max-width: 100% !important; height: auto !important; box-sizing: border-box; }
+		.ag-widget .ag-body { padding: 4px 10px 8px 10px; text-align: left; }
+		.ag-widget .ag-head { display: flex; align-items: center; gap: 10px; }
+		.ag-widget .ag-img { width: 48px; height: 48px; object-fit: contain; flex: none; }
+		.ag-widget .ag-protection { flex: 1; min-width: 0; }
+		.ag-widget .ag-title { font-size: 22px; font-weight: 600; line-height: 1.1; }
+		.ag-widget .ag-state { font-size: 12px; opacity: .8; }
+		.ag-widget .ag-lbl-off, .ag-widget .ag-lbl-pause, .ag-widget .ag-off .ag-lbl-on { display: none; }
+		.ag-widget .ag-off .ag-lbl-off { display: inline; color: var(--al-danger-color, #e53935); }
+		.ag-widget.ag-paused .ag-off .ag-lbl-pause { display: inline; }
+		.ag-widget .ag-switch { cursor: pointer; font-size: 26px; opacity: .45; flex: none; }
+		.ag-widget .ag-switch.ag-on { opacity: 1; color: var(--al-success-color, #4caf50); }
+		.ag-widget .ag-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+		.ag-widget .ag-tile { border-radius: 6px; padding: 4px 8px 6px 8px; background: rgba(127,127,127,.12); min-width: 0; --ag-color: #888; }
+		.ag-widget .ag-tile.ag-red { --ag-color: #e8673c; }
+		.ag-widget .ag-tile.ag-amber { --ag-color: #d29a19; }
+		.ag-widget .ag-tile.ag-purple { --ag-color: #9a6bc0; }
+		.ag-widget .ag-tile-label { font-size: 11px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.ag-widget .ag-tile.ag-red .ag-tile-label, .ag-widget .ag-tile.ag-amber .ag-tile-label, .ag-widget .ag-tile.ag-purple .ag-tile-label { color: var(--ag-color); opacity: 1; }
+		.ag-widget .ag-tile-value .ag-pct { float: right; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--ag-color); }
+		.ag-widget .ag-tile-value { font-size: 18px; font-weight: 600; white-space: nowrap; }
+		.ag-widget .ag-bar { height: 4px; border-radius: 2px; background: rgba(127,127,127,.25); margin-top: 2px; overflow: hidden; }
+		.ag-widget .ag-bar > div { height: 100%; width: 0; background: var(--ag-color); transition: width .4s; }
+		.ag-widget .ag-rows { margin-top: 6px; font-size: 12px; }
+		.ag-widget .ag-row { display: flex; gap: 8px; padding: 2px 2px; }
+		.ag-widget .ag-row + .ag-row { border-top: 1px solid rgba(127,127,127,.2); }
+		.ag-widget .ag-row > span { flex: 1; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.ag-widget .ag-row > b { white-space: nowrap; }
+		.ag-widget .ag-row-list { display: block; }
+		.ag-widget .ag-row-list > span { display: block; }
+		.ag-widget .ag-row-list > b { display: block; font-weight: 400; font-size: 11px; white-space: normal; word-break: break-word; }
+		.ag-widget .ag-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 3px 8px; margin-top: 8px; }
+		.ag-widget .ag-chip { display: flex; align-items: center; gap: 6px; font-size: 12px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.ag-widget .ag-toggle { position: relative; flex: none; width: 26px; height: 14px; border-radius: 7px; background: rgba(127,127,127,.45); transition: background .2s; }
+		.ag-widget .ag-toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; transition: left .2s; }
+		.ag-widget .ag-chip.ag-on .ag-toggle { background: var(--al-success-color, #4caf50); }
+		.ag-widget .ag-chip.ag-on .ag-toggle::after { left: 14px; }
+		.ag-widget .ag-chip-danger.ag-on .ag-toggle { background: var(--al-danger-color, #e53935); }
+		.ag-widget .ag-chip-danger.ag-on { color: var(--al-danger-color, #e53935); font-weight: 600; }
+		.ag-widget.ag-scope-settings [data-ag_in="settings"], .ag-widget.ag-scope-services [data-ag_in="services"] { opacity: .35; }
+		.ag-widget .ag-note { display: none; margin-top: 4px; font-size: 11px; opacity: .75; font-style: italic; }
+		.ag-widget.ag-scope-settings .ag-note[data-ag_in_scope="settings"], .ag-widget.ag-scope-services .ag-note[data-ag_in_scope="services"] { display: block; }
+		.ag-widget .ag-tools { margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(127,127,127,.25); }
+		.ag-widget .ag-tool { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 4px; }
+		.ag-widget .ag-tool-label { flex: none; width: 74px; font-size: 11px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.ag-widget .ag-tool .ag-grow { flex: 1; }
+		.ag-widget .ag-tool-btns { display: flex; gap: 3px; flex: none; margin-left: auto; }
+		.ag-widget .ag-tool .ag-field { flex: 1; min-width: 130px; width: auto !important; height: 24px !important; margin: 0 !important; padding: 0 4px !important; font-size: 12px !important; line-height: 22px !important; border-radius: 4px !important; border: 1px solid rgba(127,127,127,.4) !important; background: rgba(127,127,127,.08) !important; color: inherit !important; box-shadow: none !important; }
+		.ag-widget .ag-tool select.ag-field option { color: #333; background: #fff; }
+		.ag-widget .ag-btn { height: 24px; min-width: 26px; margin: 0; padding: 0 6px; border: 0; border-radius: 4px; font-size: 12px; line-height: 24px; color: inherit; background: rgba(127,127,127,.2); cursor: pointer; white-space: nowrap; transition: background .2s; }
+		.ag-widget .ag-btn, .ag-widget .ag-field { text-transform: none !important; font-family: inherit; letter-spacing: normal; text-shadow: none; }
+		.ag-widget .ag-btn i, .ag-widget .ag-foot i, .ag-widget .ag-note i { color: inherit !important; }
+		.ag-widget .ag-btn:hover { background: rgba(127,127,127,.35); }
+		.ag-widget .ag-btn.ag-ok { background: var(--al-success-color, #4caf50); color: #fff; }
+		.ag-widget .ag-btn.ag-ko { background: var(--al-danger-color, #e53935); color: #fff; }
+		.ag-widget .ag-btn.ag-busy i { animation: fa-spin 1s linear infinite; }
+		.ag-widget .ag-tool-result { margin: 2px 0 0 78px; font-size: 11px; opacity: .85; white-space: normal; word-break: break-word; }
+		.ag-widget .ag-tool-result:empty, .ag-widget .ag-tool-result .ag-empty { display: none; }
+		.ag-widget .ag-svc-ico { display: inline-block; flex: none; width: 18px; height: 18px; vertical-align: middle; color: inherit !important; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; }
+		.ag-widget .ag-svc-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+		.ag-widget .ag-svc { display: inline-flex; align-items: center; }
+		.ag-widget .ag-svc .ag-svc-name { display: none; }
+		.ag-widget .ag-svc.ag-noicon .ag-svc-ico { display: none; }
+		.ag-widget .ag-svc.ag-noicon .ag-svc-name { display: inline; font-size: 11px; padding: 1px 6px; border-radius: 8px; background: rgba(127,127,127,.15); }
+		.ag-widget .ag-pick { flex: 1; min-width: 130px; display: flex; align-items: center; gap: 5px; height: 24px; padding: 0 6px; font-size: 12px; border-radius: 4px; border: 1px solid rgba(127,127,127,.4); background: rgba(127,127,127,.08); }
+		.ag-widget .ag-pick .ag-svc-ico:not([class*="ag-svc-ico ag-svc-"]) { display: none; }
+		.ag-widget .ag-pick .ag-pick-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.ag-widget .ag-pick-menu { width: 240px; padding: 6px; }
+		.ag-widget .ag-pick-search { width: 100% !important; height: 26px !important; margin: 0 0 4px 0 !important; padding: 0 6px !important; box-sizing: border-box; font-size: 12px !important; border-radius: 4px !important; border: 1px solid rgba(127,127,127,.4) !important; background: transparent !important; color: inherit !important; }
+		.ag-widget .ag-pick-list { max-height: 45vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+		.ag-widget .ag-pick-item { display: flex; align-items: center; gap: 8px; }
+		.ag-widget .ag-pick-item.ag-hidden { display: none; }
+		/* catégories : bandeau en petites capitales, services indentés dessous avec un filet */
+		.ag-widget .ag-pick-group, .ag-widget .ag-pick-header { margin-top: 6px; padding: 4px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase !important; letter-spacing: .04em; background: rgba(127,127,127,.18); }
+		.ag-widget .ag-pick-group:first-child { margin-top: 0; }
+		.ag-widget .ag-pick-group:hover { background: rgba(127,127,127,.32); }
+		.ag-widget .ag-pick-group i, .ag-widget .ag-pick-header i, .ag-widget .ag-pick i { width: 18px; text-align: center; color: inherit !important; }
+		.ag-widget .ag-pick-group span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+		.ag-widget .ag-pick-group small { flex: none; font-size: 10px; font-weight: 400; text-transform: none; letter-spacing: 0; opacity: .7; }
+		.ag-widget .ag-pick-header { opacity: .75; }
+		.ag-widget .ag-pick-child { margin-left: 14px; padding-left: 10px; border-left: 2px solid rgba(127,127,127,.3); border-radius: 0 4px 4px 0; }
+		.ag-widget .ag-actions { margin-top: 8px; text-align: center; }
+		.ag-widget .ag-foot { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 11px; opacity: .8; }
+		.ag-widget .ag-foot .ag-grow { flex: 1; }
+		.ag-widget .ag-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--al-danger-color, #e53935); vertical-align: middle; }
+		.ag-widget .ag-dot.ag-on { background: var(--al-success-color, #4caf50); }
+		.ag-widget .ag-lbl-offline, .ag-widget .ag-offline .ag-lbl-online { display: none; }
+		.ag-widget .ag-offline .ag-lbl-offline { display: inline; }
+		.ag-widget .ag-update { display: none; color: var(--al-warning-color, #f0ad4e); font-weight: 600; }
+		.ag-widget .ag-update.ag-on { display: inline; }
+		.ag-widget .ag-refresh, .ag-widget .ag-more { display: inline-block; min-width: 16px; padding: 0 3px; text-align: center; font-size: 13px; }
+		.ag-widget .ag-refresh.ag-spin i { animation: fa-spin 1s linear infinite; }
+		.ag-widget .ag-popup { display: none; position: fixed; z-index: 1050; max-height: 60vh; max-width: 92vw; overflow: auto; padding: 6px 8px; border-radius: 6px; font-size: 12px; text-align: left; color: #333; background: #fff; border: 1px solid rgba(127,127,127,.4); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+		.ag-widget .ag-popup.ag-open { display: block; }
+		.ag-widget .ag-popup table { border-collapse: collapse; color: inherit; font-size: inherit; }
+		.ag-widget .ag-popup td { padding: 2px 6px; white-space: nowrap; background: transparent; border: 0; }
+		.ag-widget .ag-popup td:last-child { text-align: right; font-weight: 600; }
+		.ag-widget .ag-popup tr + tr td { border-top: 1px solid rgba(127,127,127,.2); }
+		.ag-widget .ag-menu-title { font-weight: 600; padding: 2px 6px 4px 6px; opacity: .8; }
+		.ag-widget .ag-menu-item { padding: 4px 6px; border-radius: 4px; white-space: nowrap; }
+		.ag-widget .ag-menu-item:hover { background: rgba(127,127,127,.2); }
+		.ag-widget { position: relative; }
+		.ag-widget .ag-confirm { position: absolute; left: 6px; right: 6px; bottom: 6px; z-index: 20; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--al-danger-color, #e53935); box-shadow: 0 4px 14px rgba(0,0,0,.35); text-align: left; }
+		.ag-widget .ag-confirm-text { font-size: 13px; margin-bottom: 8px; white-space: normal; }
+		.ag-widget .ag-confirm-btns { display: flex; justify-content: flex-end; gap: 6px; }
+		.ag-widget .ag-confirm button { -webkit-appearance: none; appearance: none; display: inline-block; width: auto; min-height: 0; height: 28px; margin: 0; padding: 0 12px; border: 0; border-radius: 4px; font-size: 13px; line-height: 28px; font-family: inherit; text-transform: none !important; text-shadow: none; box-shadow: none; cursor: pointer; color: inherit; background: rgba(127,127,127,.25); }
+		.ag-widget .ag-confirm button.ag-confirm-ok { color: #fff; background: var(--al-danger-color, #e53935); }
+	</style>
+	<center class="widget-name">
+		<span class="warning" title="#alert_name#"><i class='#alert_icon#'></i></span>
+		<span>#name_display# <span class="object_name">#object_name#</span></span>
+	</center>
+	#ag_icons#
+	<div class="ag-body" data-ag_names="#ag_names#">
+		<div class="ag-head">
+			<img class="ag-img" src="#ag_image#" alt=""/>
+			<div class="ag-protection">#ag_protection#</div>
+			#ag_switch#
+		</div>
+		#ag_tiles#
+		#ag_chips#
+		#ag_actions#
+		<div class="ag-foot">#ag_foot#</div>
+		#ag_others#
+	</div>
+	<script>
+		(function() {
+			var root = document.querySelector('.eqLogic[data-eqLogic_uid="#uid#"]');
+			if (!root) return;
+			if (typeof jeedom.cmd.addUpdateFunction !== 'function') { // avant 4.3
+				jeedom.cmd.addUpdateFunction = function(id, func) {
+					jeedom.cmd.update[id] = func;
+				};
+			}
+			var format = function(value, decimals) {
+				if (value === '' || value === null || value === undefined) return '—';
+				var number = parseFloat(value);
+				if (isNaN(number)) return value;
+				return number.toLocaleString(undefined, {maximumFractionDigits: decimals || 0});
+			};
+			var duration = function(seconds) {
+				seconds = Math.max(0, Math.round(seconds));
+				var h = Math.floor(seconds / 3600), m = Math.floor(seconds % 3600 / 60), s = seconds % 60;
+				return (h > 0 ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (s < 10 ? '0' : '') + s;
+			};
+			// pourcentages des tuiles, calculés à partir des valeurs affichées dans le widget
+			var ratios = function(widget) {
+				widget.querySelectorAll('[data-ag_ratio]').forEach(function(el) {
+					var part = widget.querySelector('[data-ag_cmd="' + el.getAttribute('data-ag_part') + '"]');
+					var total = widget.querySelector('[data-ag_cmd="' + el.getAttribute('data-ag_total') + '"]');
+					var p = part ? parseFloat(part.getAttribute('data-ag_value')) : NaN;
+					var t = total ? parseFloat(total.getAttribute('data-ag_value')) : NaN;
+					var pct = (t > 0 && !isNaN(p)) ? p * 100 / t : 0;
+					if (el.getAttribute('data-ag_ratio') == 'bar') el.style.width = Math.max(0, Math.min(100, pct)) + '%';
+					else el.textContent = format(pct, pct < 10 ? 1 : 0) + '%';
+				});
+			};
+			// compte à rebours de la pause : AdGuard Home ne renvoie le temps restant qu'à chaque actualisation
+			var tick = function(widget, fromTimer) {
+				var el = widget.querySelector('[data-ag_kind="pause"]');
+				if (!el) return;
+				var left = (parseFloat(el.getAttribute('data-ag_until')) - Date.now()) / 1000;
+				var wasPaused = widget.classList.contains('ag-paused');
+				widget.classList.toggle('ag-paused', left > 0);
+				el.textContent = duration(left);
+				// fin de la pause : AdGuard Home a réactivé la protection, on actualise sans attendre le cron
+				if (fromTimer && wasPaused && left <= 0) endOfPause(widget, 0);
+			};
+			// actualise jusqu'à ce que la protection soit revenue (4 essais au plus : 2 s, puis toutes les 5 s)
+			var endOfPause = function(widget, attempt) {
+				var refresh = widget.querySelector('.ag-refresh[data-ag_exec]');
+				if (!refresh || attempt > 3) return;
+				setTimeout(function() {
+					if (!document.body.contains(widget) || !widget.querySelector('.ag-state.ag-off')) return; // déjà réactivée
+					if (widget.classList.contains('ag-paused')) return; // nouvelle pause entre-temps
+					jeedom.cmd.execute({id: refresh.getAttribute('data-ag_exec'), success: function() {
+						endOfPause(widget, attempt + 1);
+					}, error: function() {
+						endOfPause(widget, attempt + 1);
+					}});
+				}, (attempt == 0) ? 2000 : 5000);
+			};
+			var apply = function(el, value) {
+				var widget = el.closest('.ag-widget');
+				var kind = el.getAttribute('data-ag_kind');
+				var number = parseFloat(value);
+				if (el.getAttribute('data-ag_invert') == '1') number = (number == 1) ? 0 : 1; // client : 1 = internet bloqué
+				el.setAttribute('data-ag_value', (value === null || value === undefined) ? '' : value);
+				switch (kind) {
+					case 'protection':
+						el.classList.toggle('ag-off', number != 1);
+						break;
+					case 'pause':
+						el.setAttribute('data-ag_until', Date.now() + (number > 0 ? number * 1000 : 0));
+						tick(widget);
+						break;
+					case 'online':
+						el.parentNode.classList.toggle('ag-offline', number != 1);
+						el.classList.toggle('ag-on', number == 1);
+						break;
+					case 'chip':
+						if (el.getAttribute('data-ag_scope')) widget.classList.toggle('ag-scope-' + el.getAttribute('data-ag_scope'), number == 1);
+						el.classList.toggle('ag-on', number == 1);
+						el.setAttribute('title', el.getAttribute(number == 1 ? 'data-ag_tip_on' : 'data-ag_tip_off') || '');
+						break;
+					case 'result':
+						el.textContent = (value === null || value === undefined) ? '' : value;
+						break;
+					case 'switch':
+					case 'flag':
+						el.classList.toggle('ag-on', number == 1);
+						break;
+					case 'services': // icônes, nom complet en infobulle ; le nom s'affiche si l'icône n'est pas connue
+						if (!widget.agNames) {
+							try { widget.agNames = JSON.parse(widget.querySelector('.ag-body').getAttribute('data-ag_names')) || {}; } catch (e) { widget.agNames = {}; }
+						}
+						el.textContent = '';
+						var list = String((value === null || value === undefined) ? '' : value).split(',').filter(function(id) { return id.trim() !== ''; });
+						if (list.length == 0) {
+							el.textContent = '—';
+							break;
+						}
+						var box = document.createElement('span');
+						box.className = 'ag-svc-list';
+						list.forEach(function(id) {
+							id = id.trim();
+							var name = widget.agNames[id] || id;
+							var item = document.createElement('span');
+							item.className = 'ag-svc';
+							item.title = name;
+							var icon = document.createElement('i');
+							icon.className = 'ag-svc-ico' + (/^[a-z0-9_]+$/i.test(id) ? ' ag-svc-' + id : '');
+							var label = document.createElement('span');
+							label.className = 'ag-svc-name';
+							label.textContent = name;
+							item.appendChild(icon);
+							item.appendChild(label);
+							box.appendChild(item);
+						});
+						el.appendChild(box);
+						var check = function() {
+							box.querySelectorAll('.ag-svc').forEach(function(item) {
+								var style = window.getComputedStyle(item.querySelector('.ag-svc-ico'));
+								var mask = style.webkitMaskImage || style.maskImage || 'none';
+								item.classList.toggle('ag-noicon', mask == 'none');
+							});
+						};
+						check();
+						[300, 1500, 5000].forEach(function(delay) { // la feuille des icônes peut finir de charger après le widget
+							setTimeout(check, delay);
+						});
+						break;
+					case 'list':
+						el.textContent = (value === '' || value === null || value === undefined) ? '—' : String(value).split(',').join(', ');
+						break;
+					case 'text':
+						el.textContent = (value === '' || value === null || value === undefined) ? '—' : value;
+						break;
+					default:
+						el.textContent = format(value, 2);
+				}
+			};
+			root.querySelectorAll('[data-ag_cmd]').forEach(function(el) {
+				apply(el, el.getAttribute('data-ag_value'));
+			});
+			ratios(root);
+			var ids = {};
+			root.querySelectorAll('[data-ag_cmd]').forEach(function(el) {
+				ids[el.getAttribute('data-ag_cmd')] = true;
+			});
+			Object.keys(ids).forEach(function(id) {
+				// Le core ignore une fonction identique déjà enregistrée pour la commande : après un redessin du widget c'est
+				// donc l'ancienne qui reste. Elle cherche les éléments dans la page à chaque valeur, jamais ceux d'avant.
+				jeedom.cmd.addUpdateFunction(id, function(_options) {
+					var value = (_options.value !== undefined) ? _options.value : _options.display_value;
+					document.querySelectorAll('.ag-widget [data-ag_cmd="' + id + '"]').forEach(function(el) {
+						apply(el, value);
+						ratios(el.closest('.ag-widget'));
+					});
+				});
+			});
+			var timer = setInterval(function() {
+				if (!document.body.contains(root)) { // widget redessiné
+					clearInterval(timer);
+					return;
+				}
+				tick(root, true);
+			}, 1000);
+
+			// popups (pause et autres valeurs) : sous le bouton, sans sortir de l'écran, mêmes couleurs que le widget
+			var popups = [];
+			var open = function(button, popup) {
+				// un seul popup ouvert dans la page, y compris ceux des autres widgets AdGuard
+				document.querySelectorAll('.ag-widget .ag-popup.ag-open').forEach(function(other) {
+					if (other != popup) other.classList.remove('ag-open');
+				});
+				if (popup.classList.toggle('ag-open')) {
+					// fond du widget rendu opaque : avec la transparence des widgets, le popup laisserait voir la page dessous
+					var style = window.getComputedStyle(root);
+					var rgb = (style.backgroundColor || '').match(/rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,\/]+([\d.]+%?))?/);
+					var alpha = (rgb && rgb[4] !== undefined) ? parseFloat(rgb[4]) / (rgb[4].indexOf('%') != -1 ? 100 : 1) : 1;
+					if (rgb && alpha > 0) {
+						popup.style.backgroundColor = 'rgb(' + rgb[1] + ', ' + rgb[2] + ', ' + rgb[3] + ')';
+						popup.style.color = style.color;
+					}
+					var rect = button.getBoundingClientRect();
+					popup.style.left = Math.max(4, Math.min(rect.left, window.innerWidth - popup.offsetWidth - 4)) + 'px';
+					popup.style.top = Math.max(4, Math.min(rect.bottom + 4, window.innerHeight - popup.offsetHeight - 4)) + 'px';
+				}
+			};
+			var popup = function(button, menu) {
+				if (!button || !menu) return;
+				popups.push(menu);
+				menu.addEventListener('click', function(event) {
+					event.stopPropagation();
+				});
+			};
+			var close = function(event) {
+				if (!document.body.contains(root)) { // widget redessiné
+					document.removeEventListener('click', close);
+					window.removeEventListener('scroll', close, true);
+					return;
+				}
+				popups.forEach(function(menu) {
+					// le défilement de la liste elle-même, ou du clavier mobile pendant la saisie, ne ferme pas le popup
+					if (event && event.type == 'scroll' && (menu.contains(event.target) || menu.contains(document.activeElement))) return;
+					menu.classList.remove('ag-open');
+				});
+			};
+			document.addEventListener('click', close);
+			window.addEventListener('scroll', close, true);
+
+			var more = root.querySelector('.ag-more');
+			var others = root.querySelector('.ag-others');
+			popup(more, others);
+			if (more && others) {
+				more.addEventListener('click', function(event) {
+					event.stopPropagation();
+					open(more, others);
+				});
+			}
+			// protection : activée -> menu des durées de pause, désactivée -> réactivation
+			var button = root.querySelector('.ag-switch');
+			var pauseMenu = root.querySelector('.ag-pause-menu');
+			popup(button, pauseMenu);
+			if (button) {
+				button.addEventListener('click', function(event) {
+					event.stopPropagation();
+					if (!button.classList.contains('ag-on')) {
+						run({id: button.getAttribute('data-ag_on')});
+					} else if (pauseMenu) {
+						open(button, pauseMenu);
+					} else {
+						run({id: button.getAttribute('data-ag_off')}); // couper internet d'un client
+					}
+				});
+			}
+			if (pauseMenu) {
+				pauseMenu.querySelectorAll('[data-ag_select]').forEach(function(item) {
+					item.addEventListener('click', function() {
+						pauseMenu.classList.remove('ag-open');
+						run({id: button.getAttribute('data-ag_off'), value: {select: item.getAttribute('data-ag_select')}});
+					});
+				});
+			}
+			root.querySelectorAll('.ag-chip').forEach(function(chip) {
+				chip.addEventListener('click', function() {
+					run({id: chip.getAttribute(chip.classList.contains('ag-on') ? 'data-ag_off' : 'data-ag_on')});
+				});
+			});
+			// Confirmations (même fonctionnement que le plugin HomeWizard) : les actions sensibles gardent l'option « Confirmer l'action »
+			// du core, qui protège aussi les vues et les designs. Ici, data-ag_confirm donne la question propre à chaque commande ;
+			// on la pose nous-mêmes puis on envoie confirmAction: 1, pour que le core ne repose pas sa question générique.
+			var confirmData = {cmds: {}};
+			try { confirmData = JSON.parse(root.getAttribute('data-ag_confirm')) || confirmData; } catch (e) {}
+			if (!confirmData.cmds) confirmData.cmds = {};
+			// refus du core : confirmation (-32006) ou code (-32005) demandés, il gère lui-même la suite. Ce n'est pas une erreur.
+			var asked = function(error) {
+				return error && (error.code == -32006 || error.code == -32005);
+			};
+			// jeeDialog n'a son style (dom.ui.css) que sur ordinateur : en mobile sa boîte resterait invisible sous la page
+			var dialogStyled = function() {
+				if (typeof jeeDialog === 'undefined' || typeof jeeDialog.confirm !== 'function') return false;
+				if (jeedom.display && jeedom.display.version == 'mobile') return false;
+				var probe = document.createElement('div');
+				probe.className = 'jeeDialog';
+				probe.style.visibility = 'hidden';
+				document.body.appendChild(probe);
+				var styled = window.getComputedStyle(probe).position != 'static'; // dom.ui.css : div.jeeDialog { position: absolute }
+				probe.remove();
+				return styled;
+			};
+			// sinon : bandeau en bas du widget, par-dessus le contenu (la taille du widget ne change pas)
+			var banner = null;
+			var closeBanner = function() {
+				if (!banner) return;
+				clearTimeout(banner.agTimer);
+				banner.remove();
+				banner = null;
+			};
+			var ask = function(message, ok, cancel) {
+				if (dialogStyled()) {
+					jeeDialog.confirm(message, function(result) {
+						if (result) ok();
+						else if (cancel) cancel();
+					});
+					return;
+				}
+				if (banner && banner.agCancel) banner.agCancel(); // une nouvelle question remplace la précédente
+				closeBanner();
+				banner = document.createElement('div');
+				banner.className = 'ag-confirm';
+				var style = window.getComputedStyle(root);
+				var rgb = (style.backgroundColor || '').match(/rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,\/]+([\d.]+%?))?/);
+				var alpha = (rgb && rgb[4] !== undefined) ? parseFloat(rgb[4]) / (rgb[4].indexOf('%') != -1 ? 100 : 1) : 1;
+				banner.style.backgroundColor = (rgb && alpha > 0) ? 'rgb(' + rgb[1] + ', ' + rgb[2] + ', ' + rgb[3] + ')' : '#fff';
+				banner.style.color = (rgb && alpha > 0) ? style.color : '#333';
+				var text = document.createElement('div');
+				text.className = 'ag-confirm-text';
+				text.textContent = message;
+				banner.appendChild(text);
+				var buttons = document.createElement('div');
+				buttons.className = 'ag-confirm-btns';
+				var current = banner;
+				current.agCancel = cancel;
+				[['ag-confirm-cancel', confirmData.cancel || 'Annuler', false], ['ag-confirm-ok', confirmData.ok || 'OK', true]].forEach(function(def) {
+					var b = document.createElement('button');
+					b.type = 'button';
+					b.className = def[0];
+					b.setAttribute('data-role', 'none');
+					b.textContent = def[1];
+					b.addEventListener('click', function(event) {
+						event.stopPropagation();
+						event.preventDefault();
+						if (banner !== current) return;
+						current.agCancel = null;
+						closeBanner();
+						if (def[2]) ok();
+						else if (cancel) cancel();
+					});
+					buttons.appendChild(b);
+				});
+				banner.appendChild(buttons);
+				banner.addEventListener('click', function(event) {
+					event.stopPropagation();
+				});
+				banner.agTimer = setTimeout(function() { // sans réponse : abandon au bout de 30 s
+					if (banner !== current) return;
+					if (current.agCancel) current.agCancel();
+					closeBanner();
+				}, 30000);
+				root.appendChild(banner);
+			};
+			// lance une commande, avec sa question si elle en a une ; cancel est appelé si on ne confirme pas
+			var run = function(options, cancel) {
+				if (jeedom.cmd.disableExecute) { // mode édition
+					if (cancel) cancel();
+					return;
+				}
+				if (!options.error) options.error = function(error) {
+					if (asked(error)) return;
+					if (error && error.message && typeof jeedomUtils !== 'undefined' && jeedomUtils.showAlert) jeedomUtils.showAlert({message: error.message, level: 'danger'});
+				};
+				var message = confirmData.cmds[options.id];
+				if (!message) return jeedom.cmd.execute(options);
+				ask(message, function() {
+					options.confirmAction = 1;
+					jeedom.cmd.execute(options);
+				}, cancel);
+			};
+			// boutons du core (commandes action que le widget ne connaît pas) : interceptés avant leur propre gestionnaire
+			root.addEventListener('click', function(event) {
+				var cmd = event.target.closest ? event.target.closest('.cmd[data-cmd_id]') : null;
+				if (!cmd || !root.contains(cmd) || !confirmData.cmds[cmd.getAttribute('data-cmd_id')]) return;
+				if (jeedom.cmd.disableExecute) return; // mode édition : on laisse passer le clic, le core n'exécute rien
+				// seulement les actions simples : un curseur, une liste ou un message confirmé partirait sans sa valeur.
+				// Pour ceux-là, le core pose sa question générique.
+				if ((cmd.getAttribute('data-subtype') || 'other') != 'other') return;
+				event.stopPropagation();
+				event.preventDefault();
+				run({id: cmd.getAttribute('data-cmd_id')});
+			}, true);
+			// outils : liste ou saisie de la ligne envoyée avec la commande, puis un retour vert ou rouge sur le bouton
+			var flash = function(btn, cls) {
+				btn.classList.remove('ag-busy');
+				btn.classList.add(cls);
+				setTimeout(function() {
+					btn.classList.remove(cls);
+				}, 1200);
+			};
+			root.querySelectorAll('.ag-btn[data-ag_exec]').forEach(function(btn) {
+				btn.addEventListener('click', function() {
+					var kind = btn.getAttribute('data-ag_input');
+					var field = btn.closest('.ag-tool').querySelector('.ag-field');
+					// un groupe choisi dans la liste des services passe par la commande du groupe
+					var group = field && field.getAttribute('data-ag_group') == '1' && btn.getAttribute('data-ag_exec_group');
+					var options = {id: group ? btn.getAttribute('data-ag_exec_group') : btn.getAttribute('data-ag_exec')};
+					if (kind) {
+						var value = field ? field.value.trim() : '';
+						if (value === '') {
+							flash(btn, 'ag-ko');
+							if (field) field.focus();
+							return;
+						}
+						options.value = (kind == 'select') ? {select: value} : {title: '', message: value};
+					}
+					options.success = function() {
+						flash(btn, 'ag-ok');
+						if (kind == 'message' && field) field.value = '';
+					};
+					options.error = function(error) {
+						if (asked(error)) return btn.classList.remove('ag-busy');
+						flash(btn, 'ag-ko');
+						if (error && error.message && typeof jeedomUtils !== 'undefined' && jeedomUtils.showAlert) jeedomUtils.showAlert({message: error.message, level: 'danger'});
+					};
+					btn.classList.add('ag-busy');
+					run(options, function() { // pas confirmé
+						btn.classList.remove('ag-busy');
+					});
+				});
+			});
+			root.querySelectorAll('.ag-tool input.ag-field').forEach(function(field) {
+				field.addEventListener('keydown', function(event) { // Entrée = premier bouton de la ligne
+					if (event.key != 'Enter') return;
+					event.preventDefault();
+					var btn = field.closest('.ag-tool').querySelector('.ag-btn');
+					if (btn) btn.click();
+				});
+			});
+			// liste des services avec icônes : recherche, puis le choix remplit le champ caché de la ligne
+			root.querySelectorAll('.ag-pick').forEach(function(pick) {
+				var tool = pick.closest('.ag-tool');
+				var menu = tool.querySelector('.ag-pick-menu');
+				var field = tool.querySelector('.ag-field');
+				var search = menu.querySelector('.ag-pick-search');
+				popup(pick, menu);
+				pick.addEventListener('click', function(event) {
+					event.stopPropagation();
+					open(pick, menu);
+					if (menu.classList.contains('ag-open') && !('ontouchstart' in window)) search.focus();
+				});
+				search.addEventListener('input', function() {
+					var text = search.value.trim().toLowerCase();
+					var match = function(item) {
+						return text === '' || (item.querySelector('span') || item).textContent.toLowerCase().indexOf(text) != -1 || item.getAttribute('data-ag_value').indexOf(text) != -1;
+					};
+					// un groupe qui correspond montre tous ses services, un service qui correspond montre son groupe
+					var groupItem = null, groupMatch = false, groupShown = false;
+					var finish = function() {
+						if (groupItem) groupItem.classList.toggle('ag-hidden', !(groupMatch || groupShown));
+					};
+					menu.querySelectorAll('.ag-pick-item, .ag-pick-header').forEach(function(item) {
+						if (item.classList.contains('ag-pick-header')) {
+							finish();
+							groupItem = null;
+							return;
+						}
+						if (item.getAttribute('data-ag_group') == '1') {
+							finish();
+							groupItem = item;
+							groupMatch = match(item);
+							groupShown = false;
+							return;
+						}
+						var show = (groupItem && groupMatch) || match(item);
+						item.classList.toggle('ag-hidden', !show);
+						if (show) groupShown = true;
+					});
+					finish();
+				});
+				menu.querySelectorAll('.ag-pick-item').forEach(function(item) {
+					item.addEventListener('click', function() {
+						field.value = item.getAttribute('data-ag_value');
+						field.setAttribute('data-ag_group', item.getAttribute('data-ag_group') || '0');
+						pick.querySelector('.ag-pick-label').textContent = (item.querySelector('span') || item).textContent;
+						var icon = item.querySelector('i');
+						pick.querySelector('i').className = icon.className + (icon.classList.contains('fas') ? ' ag-pick-icon' : '');
+						menu.classList.remove('ag-open');
+					});
+				});
+			});
+			var update = root.querySelector('.ag-update[data-ag_update]');
+			if (update) {
+				update.addEventListener('click', function() {
+					run({id: update.getAttribute('data-ag_update')});
+				});
+			}
+			var refresh = root.querySelector('.ag-refresh');
+			if (refresh) {
+				refresh.addEventListener('click', function() {
+					refresh.classList.add('ag-spin');
+					jeedom.cmd.execute({id: refresh.getAttribute('data-ag_exec'), success: function() {
+						refresh.classList.remove('ag-spin');
+					}, error: function() {
+						refresh.classList.remove('ag-spin');
+					}});
+				});
+			}
+		})();
+	</script>
+</div>
